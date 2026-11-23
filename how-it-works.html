@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works · NeighbourBrief TO</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&family=Noto+Sans+Gurmukhi:wght@400;700&display=swap">
+  
+  <link rel="stylesheet" href="static/app.css">
+  <!-- Pre-built Tailwind (tools/tailwind, `npm run build`); after app.css, the order the in-browser compiler used -->
+  <link rel="stylesheet" href="static/tw.css">
+  
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  
+  <header class="no-print text-white">
+    <div class="bg-brand-900">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3 flex-wrap">
+        <a href="index.html" class="flex items-center gap-3">
+          <span aria-hidden="true" class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/25">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-brand-100">Neighbourhood safety updates</span>
+            <span class="block text-xl font-bold tracking-tight">NeighbourBrief <span class="font-normal text-brand-100">TO</span></span>
+          </span>
+        </a>
+        
+      </div>
+    </div>
+    <nav aria-label="Main" class="bg-[#08182f]">
+      <div class="mx-auto max-w-6xl px-2 sm:px-4 flex flex-wrap sm:flex-nowrap gap-x-1 sm:overflow-x-auto text-sm font-semibold">
+        
+        
+        
+        <a href="index.html" class="nav-link " >Home</a>
+        
+        
+        <a href="neighbourhoods/index.html" class="nav-link " >Neighbourhoods</a>
+        
+        
+        <a href="how-we-count.html" class="nav-link " >How we count</a>
+        
+        
+        <a href="data-health.html" class="nav-link " >Data health</a>
+        
+        
+        <a href="privacy-ai.html" class="nav-link " >Privacy and AI</a>
+        
+        
+        <a href="accessibility.html" class="nav-link " >Accessibility</a>
+        
+      </div>
+    </nav>
+  </header>
+  
+  <main id="main" tabindex="-1" class="mx-auto max-w-6xl px-4 py-6">
+    
+<p class="text-sm font-semibold uppercase tracking-wide text-brand-600">How it works</p>
+<h1 class="mt-1 text-2xl sm:text-3xl font-bold text-ink">From open data to a checked bulletin in every language</h1>
+<figure class="mt-6 card p-3 sm:p-5">
+<div class="overflow-x-auto" role="region" aria-label="Diagram (scrolls sideways on small screens)" tabindex="0">
+<svg viewBox="0 0 1200 560" class="w-full h-auto min-w-[56rem]" role="img" aria-labelledby="hiw-title hiw-desc" font-family="Noto Sans, system-ui, sans-serif">
+  <title id="hiw-title">How NeighbourBrief works</title>
+  <desc id="hiw-desc">Six steps from left to right: open data, code counts every number, the officer's own words, AI writes the sentences only, every number and meaning is checked, then publish. Guardrails listed underneath.</desc>
+  <defs>
+    <marker id="hiw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e8c"/></marker>
+  </defs>
+  
+  
+  <g>
+    <rect x="10" y="40" width="180" height="250" rx="14" fill="#eef3fb" stroke="#1f4e8c" stroke-width="2"/>
+    <circle cx="40" cy="76" r="18" fill="#f2b705"/>
+    <text x="40" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0c2242">1</text>
+    <text x="66" y="83" font-size="19" font-weight="700" fill="#0c2242">Open data</text>
+    <text x="24" y="130" font-size="15" fill="#1e293b">TPS crime: this year</text><text x="24" y="160" font-size="15" fill="#1e293b">and past years;</text><text x="24" y="190" font-size="15" fill="#1e293b">collisions, officers,</text><text x="24" y="220" font-size="15" fill="#1e293b">services, boundaries;</text><text x="24" y="250" font-size="15" fill="#1e293b">City 2021 Census</text>
+  </g>
+  <line x1="192" y1="165" x2="216" y2="165" stroke="#1f4e8c" stroke-width="3" marker-end="url(#hiw-arrow)"/>
+  
+  <g>
+    <rect x="210" y="40" width="180" height="250" rx="14" fill="#0c2242" stroke="#1f4e8c" stroke-width="2"/>
+    <circle cx="240" cy="76" r="18" fill="#f2b705"/>
+    <text x="240" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0c2242">2</text>
+    <text x="266" y="83" font-size="19" font-weight="700" fill="#ffffff">Code counts</text>
+    <text x="224" y="130" font-size="15" fill="#d9e4f5">Every number, by</text><text x="224" y="160" font-size="15" fill="#d9e4f5">report date in</text><text x="224" y="190" font-size="15" fill="#d9e4f5">Toronto time; small</text><text x="224" y="220" font-size="15" fill="#d9e4f5">numbers stay counts</text>
+  </g>
+  <line x1="392" y1="165" x2="416" y2="165" stroke="#1f4e8c" stroke-width="3" marker-end="url(#hiw-arrow)"/>
+  
+  <g>
+    <rect x="410" y="40" width="180" height="250" rx="14" fill="#eef3fb" stroke="#1f4e8c" stroke-width="2"/>
+    <circle cx="440" cy="76" r="18" fill="#f2b705"/>
+    <text x="440" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0c2242">3</text>
+    <text x="466" y="83" font-size="19" font-weight="700" fill="#0c2242">Your words</text>
+    <text x="424" y="130" font-size="15" fill="#1e293b">This month&#39;s priority,</text><text x="424" y="160" font-size="15" fill="#1e293b">what was done,</text><text x="424" y="190" font-size="15" fill="#1e293b">since last month</text><text x="424" y="220" font-size="15" fill="#1e293b">(you said, we did)</text>
+  </g>
+  <line x1="592" y1="165" x2="616" y2="165" stroke="#1f4e8c" stroke-width="3" marker-end="url(#hiw-arrow)"/>
+  
+  <g>
+    <rect x="610" y="40" width="180" height="250" rx="14" fill="#eef3fb" stroke="#1f4e8c" stroke-width="2"/>
+    <circle cx="640" cy="76" r="18" fill="#f2b705"/>
+    <text x="640" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0c2242">4</text>
+    <text x="666" y="83" font-size="19" font-weight="700" fill="#0c2242">AI writes</text>
+    <text x="624" y="130" font-size="15" fill="#1e293b">Plain sentences</text><text x="624" y="160" font-size="15" fill="#1e293b">around the numbers</text><text x="624" y="190" font-size="15" fill="#1e293b">and translations;</text><text x="624" y="220" font-size="15" fill="#1e293b">never the numbers</text>
+  </g>
+  <line x1="792" y1="165" x2="816" y2="165" stroke="#1f4e8c" stroke-width="3" marker-end="url(#hiw-arrow)"/>
+  
+  <g>
+    <rect x="810" y="40" width="180" height="250" rx="14" fill="#0c2242" stroke="#1f4e8c" stroke-width="2"/>
+    <circle cx="840" cy="76" r="18" fill="#f2b705"/>
+    <text x="840" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0c2242">5</text>
+    <text x="866" y="83" font-size="19" font-weight="700" fill="#ffffff">Every check</text>
+    <text x="824" y="130" font-size="15" fill="#d9e4f5">Same numbers, right</text><text x="824" y="160" font-size="15" fill="#d9e4f5">category and %, right</text><text x="824" y="190" font-size="15" fill="#d9e4f5">alphabet, same</text><text x="824" y="220" font-size="15" fill="#d9e4f5">meaning read back</text>
+  </g>
+  <line x1="992" y1="165" x2="1016" y2="165" stroke="#1f4e8c" stroke-width="3" marker-end="url(#hiw-arrow)"/>
+  
+  <g>
+    <rect x="1010" y="40" width="180" height="250" rx="14" fill="#eef3fb" stroke="#1f4e8c" stroke-width="2"/>
+    <circle cx="1040" cy="76" r="18" fill="#f2b705"/>
+    <text x="1040" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0c2242">6</text>
+    <text x="1066" y="83" font-size="19" font-weight="700" fill="#0c2242">Publish</text>
+    <text x="1024" y="130" font-size="15" fill="#1e293b">1 page per language,</text><text x="1024" y="160" font-size="15" fill="#1e293b">WhatsApp, image,</text><text x="1024" y="190" font-size="15" fill="#1e293b">large print, site,</text><text x="1024" y="220" font-size="15" fill="#1e293b">feeds, embed card</text>
+  </g>
+  
+  
+  <path d="M 900 292 C 900 330, 520 330, 520 292" fill="none" stroke="#b42318" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#hiw-arrow)"/>
+  <text x="710" y="345" text-anchor="middle" font-size="16" fill="#b42318" font-weight="700">Anything wrong? Publishing is blocked until it's fixed</text>
+  <rect x="10" y="380" width="1180" height="160" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="418" font-size="20" font-weight="700" fill="#0c2242">Guardrails</text>
+  
+  <text x="34" y="458" font-size="17" fill="#1e293b">✓ No rankings, no incident maps, no personal data</text><text x="624" y="458" font-size="17" fill="#1e293b">✓ Counts only; small numbers never become percentages</text><text x="34" y="490" font-size="17" fill="#1e293b">✓ Half-loaded open data is refused; the last good copy is kept</text><text x="624" y="490" font-size="17" fill="#1e293b">✓ Every count reproducible with the TPS portal&#39;s own query</text><text x="34" y="522" font-size="17" fill="#1e293b">✓ Runs on one laptop; works offline; no accounts</text><text x="624" y="522" font-size="17" fill="#1e293b">✓ AI translations labelled until a person reviews them</text>
+</svg>
+</div>
+</figure>
+<section class="mt-6 max-w-3xl" aria-labelledby="hiw-text">
+  <h2 id="hiw-text" class="text-xl font-bold text-ink">The same, in words</h2>
+  <ol class="mt-2 list-decimal ps-6 space-y-1 text-slate-800">
+    <li><strong>Open data:</strong> Toronto Police Service crime (this year and history), traffic collisions, yearly counts, Neighbourhood Community Officers, community services and boundaries; City of Toronto 2021 Census languages.</li>
+    <li><strong>Code counts every number</strong> by report date in Toronto time, one per report and category; percentages only when both numbers are 10 or more.</li>
+    <li><strong>The officer adds their own words:</strong> this month's priority, what was done, and what happened since last month.</li>
+    <li><strong>AI writes plain-language sentences</strong> around the numbers and translates them; it never supplies a number.</li>
+    <li><strong>Every check:</strong> same numbers in every language, right category and percentage, right alphabet, same meaning when read back in English, safety wording, and optionally a second person's sign-off. Anything wrong blocks publishing.</li>
+    <li><strong>Publish:</strong> one printed page per language, WhatsApp and newsletter text, an image to share, large print, a static public site, feeds and an embed card.</li>
+  </ol>
+  <p class="mt-3 text-sm text-slate-600"><a class="underline" href="how-we-count.html">How we count</a> · <a class="underline" href="privacy-ai.html">Privacy and AI</a> · <a class="underline" href="data-health.html">Data health</a></p>
+</section>
+
+  </main>
+  
+  <footer class="no-print mt-8 border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-6 text-xs text-slate-600 flex flex-wrap gap-x-6 gap-y-2">
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-4 gap-y-1">
+        <a class="underline" href="how-we-count.html">How we count</a>
+        <a class="underline" href="how-we-count.html#data">Data sources</a>
+        <a class="underline" href="data-health.html">Data health</a>
+        <a class="underline" href="privacy-ai.html">Privacy and AI</a>
+        
+        <a class="underline" href="accessibility.html">Accessibility</a>
+        <span>Code: MIT licence</span>
+      </nav>
+      
+      <p class="w-full">Prototype built on Toronto Police Service and City of Toronto open data.
+        Contains information licensed under the <a class="underline" href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>
+        and the <a class="underline" href="https://www.toronto.ca/city-government/data-research-maps/open-data/open-data-licence/">Open Government Licence – Toronto</a>. The data is provided as is, without warranty.
+        Not affiliated with or endorsed by the Toronto Police Service or the City of Toronto.</p>
+    </div>
+  </footer>
+  
+  
+</body>
+</html>

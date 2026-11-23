@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we count · NeighbourBrief TO</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&family=Noto+Sans+Gurmukhi:wght@400;700&display=swap">
+  
+  <link rel="stylesheet" href="static/app.css">
+  <!-- Pre-built Tailwind (tools/tailwind, `npm run build`); after app.css, the order the in-browser compiler used -->
+  <link rel="stylesheet" href="static/tw.css">
+  
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  
+  <header class="no-print text-white">
+    <div class="bg-brand-900">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3 flex-wrap">
+        <a href="index.html" class="flex items-center gap-3">
+          <span aria-hidden="true" class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/25">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-brand-100">Neighbourhood safety updates</span>
+            <span class="block text-xl font-bold tracking-tight">NeighbourBrief <span class="font-normal text-brand-100">TO</span></span>
+          </span>
+        </a>
+        
+      </div>
+    </div>
+    <nav aria-label="Main" class="bg-[#08182f]">
+      <div class="mx-auto max-w-6xl px-2 sm:px-4 flex flex-wrap sm:flex-nowrap gap-x-1 sm:overflow-x-auto text-sm font-semibold">
+        
+        
+        
+        <a href="index.html" class="nav-link " >Home</a>
+        
+        
+        <a href="neighbourhoods/index.html" class="nav-link " >Neighbourhoods</a>
+        
+        
+        <a href="how-we-count.html" class="nav-link nav-link-on" aria-current="page">How we count</a>
+        
+        
+        <a href="data-health.html" class="nav-link " >Data health</a>
+        
+        
+        <a href="privacy-ai.html" class="nav-link " >Privacy and AI</a>
+        
+        
+        <a href="accessibility.html" class="nav-link " >Accessibility</a>
+        
+      </div>
+    </nav>
+  </header>
+  
+  <main id="main" tabindex="-1" class="mx-auto max-w-6xl px-4 py-6">
+    
+<article class="max-w-3xl">
+  <p class="text-sm font-semibold uppercase tracking-wide text-brand-600">Methodology</p>
+  <h1 class="mt-1 text-2xl sm:text-3xl font-bold text-ink">How we count</h1>
+  <p class="mt-2 text-slate-700">Every number in a NeighbourBrief bulletin is computed by code from open data. The AI only writes sentences around those numbers, and nothing can be published until every number, in every language, matches.</p>
+
+  <p class="mt-3"><a class="underline font-semibold text-brand-700" href="how-it-works.html">See the whole process in one diagram</a></p>
+  <h2 class="mt-8 text-xl font-bold text-ink">What a number means</h2>
+  <ul class="mt-2 space-y-2 text-slate-700 list-disc ps-5">
+    <li><strong>Reports to police, not proven crimes.</strong> A report does not mean anyone was charged.</li>
+    <li><strong>Counted by the date the report was made</strong>, in Toronto time, not the date it happened. Report dates don't change later, so the numbers are stable.</li>
+    <li><strong>One per occurrence and category.</strong> An incident with several victims counts once in each category it falls under.</li>
+    <li><strong>Month</strong> = the last complete calendar month. <strong>Year to date</strong> = January 1 to the end of that month, compared with the same days last year.</li>
+  </ul>
+
+  <h2 class="mt-8 text-xl font-bold text-ink">Rules that keep it fair</h2>
+  <ul class="mt-2 space-y-2 text-slate-700 list-disc ps-5">
+    <li><strong>Small numbers:</strong> a percent change is shown only when both counts are 10 or more. Otherwise we show the two counts ("12 vs 9"), because a jump from 2 to 4 isn't a "100% increase" anyone should worry about.</li>
+    <li><strong>Shootings and homicides:</strong> counts only, never a percent change.</li>
+    <li><strong>Not included:</strong> Sexual Violation (sensitive, and no comparable history in the open data).</li>
+    <li><strong>No rankings, maps of incidents, predictions or "dangerous" labels.</strong> Places are never compared with each other.</li>
+    <li><strong>No personal information.</strong> Bulletins show only contact details the police publish for residents.</li>
+  </ul>
+
+  <h2 class="mt-8 text-xl font-bold text-ink">Categories</h2>
+  <table class="mt-2 w-full text-left text-sm">
+    <thead class="text-slate-500"><tr><th class="py-1">On the bulletin</th><th>In the open data</th></tr></thead>
+    <tbody><tr class="border-t border-slate-100"><td class="py-1">Assaults</td><td>Assault</td></tr><tr class="border-t border-slate-100"><td class="py-1">Break-ins</td><td>Break and Enter</td></tr><tr class="border-t border-slate-100"><td class="py-1">Stolen vehicles</td><td>Auto Theft</td></tr><tr class="border-t border-slate-100"><td class="py-1">Theft from vehicles</td><td>Theft from Motor Vehicle</td></tr><tr class="border-t border-slate-100"><td class="py-1">Robberies</td><td>Robbery</td></tr><tr class="border-t border-slate-100"><td class="py-1">Thefts over $5,000</td><td>Theft Over</td></tr><tr class="border-t border-slate-100"><td class="py-1">Bike thefts</td><td>Bike Theft</td></tr><tr class="border-t border-slate-100"><td class="py-1">Shootings</td><td>Shooting</td></tr><tr class="border-t border-slate-100"><td class="py-1">Homicides</td><td>Homicide</td></tr></tbody>
+  </table>
+
+  <h2 class="mt-8 text-xl font-bold text-ink">How numbers are checked</h2>
+  <ul class="mt-2 space-y-2 text-slate-700 list-disc ps-5">
+    <li>Every number in the English text must be one the code computed (or one the officer typed).</li>
+    <li>Each category line may only use its own category's numbers.</li>
+    <li>Each translated line must carry exactly the same numbers as its English line, and a percentage must stay a percentage.</li>
+    <li>Each translation must use the right alphabet for its language (for example, no Hindi letters in Urdu).</li>
+    <li>Each translation is read back in English, and every line must still go the same direction ("down" can't become "up").</li>
+    <li>If any check fails, publishing is blocked until it's fixed or a person confirms a manual review.</li>
+  </ul>
+  <p class="mt-3 text-slate-700"><strong>Check any number yourself.</strong> Each neighbourhood profile and each bulletin's numbers file links every count to a query on the Toronto Police Service open data portal that returns the same number (distinct reports per category, by report date in Toronto time).</p>
+
+  <h2 id="data" class="mt-8 text-xl font-bold text-ink">Data sources</h2>
+  <ul class="mt-2 space-y-2 text-slate-700 list-disc ps-5">
+    <li>Toronto Police Service Public Safety Data Portal (Open Government Licence – Ontario): YTD_CRIME_WM, Major_Crime_Indicators_Open_Data, NCO_Neighbourhoods_WM_A, Community_Assets_TO.</li>
+    <li>City of Toronto Neighbourhood Profiles, 2021 Census (mother tongue), for suggested languages.</li>
+    <li>Every bulletin offers "The numbers behind this bulletin" as a spreadsheet (CSV).</li>
+  </ul>
+
+  <h2 class="mt-8 text-xl font-bold text-ink">Translations</h2>
+  <p class="mt-2 text-slate-700">Translations are AI-assisted and say so on every page until a human translator has reviewed them. Numbers are protected during translation and re-checked afterwards.</p>
+
+  <p class="mt-8 text-sm text-slate-500">NeighbourBrief TO is an independent prototype, not affiliated with or endorsed by the Toronto Police Service. Code under the MIT licence.</p>
+</article>
+
+  </main>
+  
+  <footer class="no-print mt-8 border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-6 text-xs text-slate-600 flex flex-wrap gap-x-6 gap-y-2">
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-4 gap-y-1">
+        <a class="underline" href="how-we-count.html">How we count</a>
+        <a class="underline" href="how-we-count.html#data">Data sources</a>
+        <a class="underline" href="data-health.html">Data health</a>
+        <a class="underline" href="privacy-ai.html">Privacy and AI</a>
+        
+        <a class="underline" href="accessibility.html">Accessibility</a>
+        <span>Code: MIT licence</span>
+      </nav>
+      
+      <p class="w-full">Prototype built on Toronto Police Service and City of Toronto open data.
+        Contains information licensed under the <a class="underline" href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>
+        and the <a class="underline" href="https://www.toronto.ca/city-government/data-research-maps/open-data/open-data-licence/">Open Government Licence – Toronto</a>. The data is provided as is, without warranty.
+        Not affiliated with or endorsed by the Toronto Police Service or the City of Toronto.</p>
+    </div>
+  </footer>
+  
+  
+</body>
+</html>

@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NeighbourBrief TO//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:demo-thorncliffe-park-2026-10-meeting@neighbourbrief
+DTSTAMP:20261123T152206Z
+DTSTART:20261202T000000Z
+DTEND:20261202T013000Z
+SUMMARY:Community safety meeting: Thorncliffe Park
+LOCATION:Thorncliffe Park Public Library
+DESCRIPTION:Neighbourhood safety update with your Neighbourhood Community Officers. From NeighbourBrief TO (not affiliated with or endorsed by the Toronto Police Service).
+END:VEVENT
+END:VCALENDAR

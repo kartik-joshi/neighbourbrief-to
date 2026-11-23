@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data health · NeighbourBrief TO</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&family=Noto+Sans+Gurmukhi:wght@400;700&display=swap">
+  
+  <link rel="stylesheet" href="static/app.css">
+  <!-- Pre-built Tailwind (tools/tailwind, `npm run build`); after app.css, the order the in-browser compiler used -->
+  <link rel="stylesheet" href="static/tw.css">
+  
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  
+  <header class="no-print text-white">
+    <div class="bg-brand-900">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3 flex-wrap">
+        <a href="index.html" class="flex items-center gap-3">
+          <span aria-hidden="true" class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/25">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-brand-100">Neighbourhood safety updates</span>
+            <span class="block text-xl font-bold tracking-tight">NeighbourBrief <span class="font-normal text-brand-100">TO</span></span>
+          </span>
+        </a>
+        
+      </div>
+    </div>
+    <nav aria-label="Main" class="bg-[#08182f]">
+      <div class="mx-auto max-w-6xl px-2 sm:px-4 flex flex-wrap sm:flex-nowrap gap-x-1 sm:overflow-x-auto text-sm font-semibold">
+        
+        
+        
+        <a href="index.html" class="nav-link " >Home</a>
+        
+        
+        <a href="neighbourhoods/index.html" class="nav-link " >Neighbourhoods</a>
+        
+        
+        <a href="how-we-count.html" class="nav-link " >How we count</a>
+        
+        
+        <a href="data-health.html" class="nav-link nav-link-on" aria-current="page">Data health</a>
+        
+        
+        <a href="privacy-ai.html" class="nav-link " >Privacy and AI</a>
+        
+        
+        <a href="accessibility.html" class="nav-link " >Accessibility</a>
+        
+      </div>
+    </nav>
+  </header>
+  
+  <main id="main" tabindex="-1" class="mx-auto max-w-6xl px-4 py-6">
+    
+<p class="text-sm font-semibold uppercase tracking-wide text-brand-600">Open data</p>
+<h1 class="mt-1 text-2xl sm:text-3xl font-bold text-ink">Data health</h1>
+<p class="mt-2 max-w-3xl text-slate-700">Every open dataset NeighbourBrief uses, checked on November 23, 2026: when it was last updated, whether every field the app relies on is still there, how many records it has and the date of the newest one. If a publisher renames a field or a feed stops updating, it shows up here before it shows up in a bulletin.</p>
+
+<p class="mt-4 flex flex-wrap gap-2 text-sm" role="status">
+  <span class="badge-ok">✓ 6 healthy</span>
+  <span class="badge-warn">⚠️ 1 stale</span>
+  
+  
+</p>
+<div class="mt-4 card overflow-x-auto p-0" role="region" aria-label="Datasets" tabindex="0">
+  <table class="data-table">
+    <thead><tr><th scope="col">Dataset</th><th scope="col">Status</th><th scope="col">Last updated</th><th scope="col">Newest record</th><th scope="col" class="num">Records</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <th scope="row"><a class="underline" href="https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/YTD_CRIME_WM/FeatureServer/0" rel="noopener">Current-year crime (YTD_CRIME_WM)</a><br><span class="text-xs font-normal text-slate-600">Toronto Police Service</span></th>
+        <td><span class="badge-ok">✓ Healthy</span>
+          </td>
+        <td>November 23, 2026<br><span class="text-xs text-slate-600">0 days ago</span></td>
+        <td>November 22, 2026</td>
+        <td class="num">46,482</td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><a class="underline" href="https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/Major_Crime_Indicators_Open_Data/FeatureServer/0" rel="noopener">Major Crime Indicators (historical)</a><br><span class="text-xs font-normal text-slate-600">Toronto Police Service</span></th>
+        <td><span class="badge-ok">✓ Healthy</span>
+          </td>
+        <td>October 8, 2026<br><span class="text-xs text-slate-600">46 days ago</span></td>
+        <td>September 30, 2026</td>
+        <td class="num">497,606</td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><a class="underline" href="https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/Traffic_Collisions_Open_Data/FeatureServer/0" rel="noopener">Traffic Collisions</a><br><span class="text-xs font-normal text-slate-600">Toronto Police Service</span></th>
+        <td><span class="badge-warn">⚠️ Stale</span>
+          <p class="mt-1 max-w-xs whitespace-normal text-xs text-slate-700">Last updated 46 days ago; usually updated at least every 45 days.</p></td>
+        <td>October 8, 2026<br><span class="text-xs text-slate-600">46 days ago</span></td>
+        <td>September 30, 2026</td>
+        <td class="num">841,092</td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><a class="underline" href="https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/Neighbourhood_Crime_Rates_Open_Data/FeatureServer/0" rel="noopener">Neighbourhood Crime Rates</a><br><span class="text-xs font-normal text-slate-600">Toronto Police Service</span></th>
+        <td><span class="badge-ok">✓ Healthy</span>
+          </td>
+        <td>February 2, 2026<br><span class="text-xs text-slate-600">294 days ago</span></td>
+        <td>n/a</td>
+        <td class="num">158</td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><a class="underline" href="https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/NCO_Neighbourhoods_WM_A/FeatureServer/0" rel="noopener">Neighbourhood Community Officers</a><br><span class="text-xs font-normal text-slate-600">Toronto Police Service</span></th>
+        <td><span class="badge-ok">✓ Healthy</span>
+          </td>
+        <td>November 23, 2026<br><span class="text-xs text-slate-600">0 days ago</span></td>
+        <td>n/a</td>
+        <td class="num">472</td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><a class="underline" href="https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/Community_Assets_TO/FeatureServer/0" rel="noopener">Community Assets</a><br><span class="text-xs font-normal text-slate-600">Toronto Police Service</span></th>
+        <td><span class="badge-ok">✓ Healthy</span>
+          </td>
+        <td>February 2, 2026<br><span class="text-xs text-slate-600">294 days ago</span></td>
+        <td>n/a</td>
+        <td class="num">4,037</td>
+      </tr>
+    
+      <tr>
+        <th scope="row"><a class="underline" href="https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/NEIGHBOURHOOD_158/FeatureServer/1" rel="noopener">Neighbourhoods (158 model)</a><br><span class="text-xs font-normal text-slate-600">City of Toronto, via TPS open data</span></th>
+        <td><span class="badge-ok">✓ Healthy</span>
+          </td>
+        <td>May 27, 2024<br><span class="text-xs text-slate-600">910 days ago</span></td>
+        <td>n/a</td>
+        <td class="num">158</td>
+      </tr>
+    
+    </tbody>
+  </table>
+</div>
+
+<section class="mt-8" aria-labelledby="dh-explain">
+  <h2 id="dh-explain" class="text-xl font-bold text-ink">About each dataset, in plain language</h2>
+  <div class="mt-3 grid gap-2 md:grid-cols-2">
+    
+    <details class="card py-3 text-sm"><summary class="cursor-pointer font-semibold text-ink">Current-year crime (YTD_CRIME_WM)</summary>
+      <dl class="mt-2 space-y-1">
+        <div><dt class="inline font-semibold">One record is: </dt><dd class="inline">One record per offence reported to police this calendar year in the major crime categories, with the neighbourhood and the date it was reported.</dd></div>
+        <div><dt class="inline font-semibold">Used for: </dt><dd class="inline">Bulletin counts for this month and the year so far, one per report and category.</dd></div>
+        <div><dt class="inline font-semibold">Keep in mind: </dt><dd class="inline">A report is not a charge or a conviction. TPS reloads this layer daily by emptying it first; NeighbourBrief ignores it while it reloads.</dd></div>
+      </dl></details>
+    
+    <details class="card py-3 text-sm"><summary class="cursor-pointer font-semibold text-ink">Major Crime Indicators (historical)</summary>
+      <dl class="mt-2 space-y-1">
+        <div><dt class="inline font-semibold">One record is: </dt><dd class="inline">One record per offence in five Major Crime Indicators (assault, break and enter, auto theft, robbery, theft over $5,000), going back years.</dd></div>
+        <div><dt class="inline font-semibold">Used for: </dt><dd class="inline">Last year&#39;s number for the same period, so a change can be shown.</dd></div>
+        <div><dt class="inline font-semibold">Keep in mind: </dt><dd class="inline">Theft from vehicles, bike theft and shootings aren&#39;t in it, so their change shows as n/a.</dd></div>
+      </dl></details>
+    
+    <details class="card py-3 text-sm"><summary class="cursor-pointer font-semibold text-ink">Traffic Collisions</summary>
+      <dl class="mt-2 space-y-1">
+        <div><dt class="inline font-semibold">One record is: </dt><dd class="inline">One record per traffic collision police attended or were told about, by the date it happened, with whether anyone was injured or killed and whether a pedestrian or cyclist was involved.</dd></div>
+        <div><dt class="inline font-semibold">Used for: </dt><dd class="inline">Road safety on neighbourhood profiles and when checking a text&#39;s numbers.</dd></div>
+        <div><dt class="inline font-semibold">Keep in mind: </dt><dd class="inline">The latest month fills in as late reports arrive; profiles mark it when it looks incomplete.</dd></div>
+      </dl></details>
+    
+    <details class="card py-3 text-sm"><summary class="cursor-pointer font-semibold text-ink">Neighbourhood Crime Rates</summary>
+      <dl class="mt-2 space-y-1">
+        <div><dt class="inline font-semibold">One record is: </dt><dd class="inline">One record per neighbourhood with yearly counts (and rates per 100,000 residents) for each major category.</dd></div>
+        <div><dt class="inline font-semibold">Used for: </dt><dd class="inline">Twelve years of reports on neighbourhood profiles (counts only).</dd></div>
+        <div><dt class="inline font-semibold">Keep in mind: </dt><dd class="inline">Ends with the last full calendar year.</dd></div>
+      </dl></details>
+    
+    <details class="card py-3 text-sm"><summary class="cursor-pointer font-semibold text-ink">Neighbourhood Community Officers</summary>
+      <dl class="mt-2 space-y-1">
+        <div><dt class="inline font-semibold">One record is: </dt><dd class="inline">One record per Neighbourhood Community Officer and neighbourhood, with their division and contact.</dd></div>
+        <div><dt class="inline font-semibold">Used for: </dt><dd class="inline">Officers and contacts on bulletins and profiles; the list of neighbourhoods.</dd></div>
+        <div><dt class="inline font-semibold">Keep in mind: </dt><dd class="inline">Neighbourhoods without officers show their division&#39;s contact instead.</dd></div>
+      </dl></details>
+    
+    <details class="card py-3 text-sm"><summary class="cursor-pointer font-semibold text-ink">Community Assets</summary>
+      <dl class="mt-2 space-y-1">
+        <div><dt class="inline font-semibold">One record is: </dt><dd class="inline">One record per community service (food, legal, health, seniors and more) with address, phone and neighbourhood.</dd></div>
+        <div><dt class="inline font-semibold">Used for: </dt><dd class="inline">Local support services on bulletins and pins on maps.</dd></div>
+        <div><dt class="inline font-semibold">Keep in mind: </dt><dd class="inline">Some services listed for a neighbourhood are located elsewhere (for example a head office); maps leave those off.</dd></div>
+      </dl></details>
+    
+    <details class="card py-3 text-sm"><summary class="cursor-pointer font-semibold text-ink">Neighbourhoods (158 model)</summary>
+      <dl class="mt-2 space-y-1">
+        <div><dt class="inline font-semibold">One record is: </dt><dd class="inline">The outline of each of the City&#39;s 158 neighbourhoods.</dd></div>
+        <div><dt class="inline font-semibold">Used for: </dt><dd class="inline">Maps and &#34;Use my location&#34;.</dd></div>
+        <div><dt class="inline font-semibold">Keep in mind: </dt><dd class="inline">Places only; no data is drawn on them.</dd></div>
+      </dl></details>
+    
+    <details class="card py-3 text-sm"><summary class="cursor-pointer font-semibold text-ink">Neighbourhood Profiles 2021 (City of Toronto)</summary>
+      <dl class="mt-2 space-y-1">
+        <div><dt class="inline font-semibold">One record is: </dt><dd class="inline">A neighbourhood's 2021 Census answers, including mother tongue (the first language learned at home).</dd></div>
+        <div><dt class="inline font-semibold">Used for: </dt><dd class="inline">Suggesting each bulletin's languages and showing languages on profiles.</dd></div>
+        <div><dt class="inline font-semibold">Keep in mind: </dt><dd class="inline">From 2021 and based on a sample; a starting point the officer can change.</dd></div>
+      </dl></details>
+  </div>
+</section>
+
+<section class="mt-8" aria-labelledby="dh-findings">
+  <h2 id="dh-findings" class="text-xl font-bold text-ink">What we noticed while joining the data</h2>
+  <p class="text-sm text-slate-600">Feedback for the data publishers, and the reason some numbers show "n/a".</p>
+  <ul class="mt-3 grid gap-2">
+    <li class="card py-3 text-sm"><strong>Neighbourhood Community Officers</strong> <span class="text-slate-600">· coverage</span><br>60 of 158 neighbourhoods list Neighbourhood Community Officers; the others show the division contact.</li><li class="card py-3 text-sm"><strong>Major Crime Indicators (historical)</strong> <span class="text-slate-600">· scope</span><br>Theft from motor vehicle, bike theft and shootings are separate TPS datasets, so last year&#39;s number for them is not in the historical MCI layer and percent change is shown as n/a.</li><li class="card py-3 text-sm"><strong>Traffic Collisions</strong> <span class="text-slate-600">· lag</span><br>The most recent month often arrives incomplete (late reports). Profiles mark it as possibly incomplete when it is well below recent months.</li><li class="card py-3 text-sm"><strong>Neighbourhood Crime Rates</strong> <span class="text-slate-600">· cadence</span><br>Yearly counts end with the last full calendar year; the current year is only in the current-year crime layer.</li><li class="card py-3 text-sm"><strong>Community Assets</strong> <span class="text-slate-600">· quality</span><br>Some services listed for a neighbourhood are located far outside it (for example head offices); the map leaves those off.</li>
+  </ul>
+  <p class="mt-3 text-sm text-slate-700">Machine-readable: <a class="underline" href="data-health.json">data-health.json</a></p>
+</section>
+
+  </main>
+  
+  <footer class="no-print mt-8 border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-6 text-xs text-slate-600 flex flex-wrap gap-x-6 gap-y-2">
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-4 gap-y-1">
+        <a class="underline" href="how-we-count.html">How we count</a>
+        <a class="underline" href="how-we-count.html#data">Data sources</a>
+        <a class="underline" href="data-health.html">Data health</a>
+        <a class="underline" href="privacy-ai.html">Privacy and AI</a>
+        
+        <a class="underline" href="accessibility.html">Accessibility</a>
+        <span>Code: MIT licence</span>
+      </nav>
+      
+      <p class="w-full">Prototype built on Toronto Police Service and City of Toronto open data.
+        Contains information licensed under the <a class="underline" href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>
+        and the <a class="underline" href="https://www.toronto.ca/city-government/data-research-maps/open-data/open-data-licence/">Open Government Licence – Toronto</a>. The data is provided as is, without warranty.
+        Not affiliated with or endorsed by the Toronto Police Service or the City of Toronto.</p>
+    </div>
+  </footer>
+  
+  
+</body>
+</html>

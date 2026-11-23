@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neighbourhoods · NeighbourBrief TO</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&family=Noto+Sans+Gurmukhi:wght@400;700&display=swap">
+  
+  <link rel="stylesheet" href="../static/app.css">
+  <!-- Pre-built Tailwind (tools/tailwind, `npm run build`); after app.css, the order the in-browser compiler used -->
+  <link rel="stylesheet" href="../static/tw.css">
+  <link rel="stylesheet" href="../static/vendor/leaflet/leaflet.css"><script src="../static/vendor/leaflet/leaflet.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  
+  <header class="no-print text-white">
+    <div class="bg-brand-900">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3 flex-wrap">
+        <a href="../index.html" class="flex items-center gap-3">
+          <span aria-hidden="true" class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/25">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-brand-100">Neighbourhood safety updates</span>
+            <span class="block text-xl font-bold tracking-tight">NeighbourBrief <span class="font-normal text-brand-100">TO</span></span>
+          </span>
+        </a>
+        
+      </div>
+    </div>
+    <nav aria-label="Main" class="bg-[#08182f]">
+      <div class="mx-auto max-w-6xl px-2 sm:px-4 flex flex-wrap sm:flex-nowrap gap-x-1 sm:overflow-x-auto text-sm font-semibold">
+        
+        
+        
+        <a href="../index.html" class="nav-link " >Home</a>
+        
+        
+        <a href="../neighbourhoods/index.html" class="nav-link nav-link-on" aria-current="page">Neighbourhoods</a>
+        
+        
+        <a href="../how-we-count.html" class="nav-link " >How we count</a>
+        
+        
+        <a href="../data-health.html" class="nav-link " >Data health</a>
+        
+        
+        <a href="../privacy-ai.html" class="nav-link " >Privacy and AI</a>
+        
+        
+        <a href="../accessibility.html" class="nav-link " >Accessibility</a>
+        
+      </div>
+    </nav>
+  </header>
+  
+  <main id="main" tabindex="-1" class="mx-auto max-w-6xl px-4 py-6">
+    
+<p class="text-sm font-semibold uppercase tracking-wide text-brand-600">Neighbourhood profiles</p>
+<h1 class="mt-1 text-2xl sm:text-3xl font-bold text-ink">Toronto's 158 neighbourhoods</h1>
+<p class="mt-2 text-sm"><a class="underline font-semibold text-brand-700" href="../wards/index.html">Ward briefs</a> (for councillors)</p>
+<p class="mt-2 max-w-3xl text-slate-700">Each profile joins several open datasets for one neighbourhood: reported crime this month, road safety, twelve years of yearly counts, languages spoken at home, local services and the neighbourhood's officers. Counts only, with no rankings and no crime locations.</p>
+
+
+<figure class="mt-6">
+  <div id="all-map" class="map-box" style="height: 26rem" role="region" aria-label="Map of Toronto's neighbourhoods. The same neighbourhoods are listed below." data-src="../boundaries.geojson" data-tiles="yes"></div>
+  <figcaption class="mt-1 text-xs text-slate-600">Neighbourhood boundaries (City of Toronto). Select one to open its profile. The map shows places only, no crime data.</figcaption>
+</figure>
+
+<div class="mt-6 card">
+  <label for="hood-filter" class="field-label">Filter by name, division or language</label>
+  <input id="hood-filter" class="input" type="search" placeholder="e.g. Thorncliffe, 53 Division, Tamil" autocomplete="off" aria-describedby="hood-count">
+  <label class="mt-3 flex items-center gap-2 text-sm text-slate-800"><input id="nco-only" type="checkbox" class="h-4 w-4"> Only neighbourhoods with Neighbourhood Community Officers</label>
+  <p id="hood-count" class="mt-2 text-sm text-slate-600" role="status" aria-live="polite">158 neighbourhoods · 60 with Neighbourhood Community Officers</p>
+</div>
+
+<ul id="hood-grid" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  
+  <li class="card py-4" data-nco="0" data-search="agincourt north 129 42 division cantonese mandarin tamil">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/129.html">Agincourt North</a>
+    <span class="text-sm text-slate-600">· 129</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Mandarin, Tamil</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="agincourt south-malvern west 128 42 division cantonese mandarin tamil">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/128.html">Agincourt South-Malvern West</a>
+    <span class="text-sm text-slate-600">· 128</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Mandarin, Tamil</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="alderwood 020 22 division polish italian portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/020.html">Alderwood</a>
+    <span class="text-sm text-slate-600">· 20</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Polish, Italian, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="annex 095 53 division mandarin spanish cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/095.html">Annex</a>
+    <span class="text-sm text-slate-600">· 95</span>
+    <p class="mt-1 text-sm text-slate-700">53 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Spanish, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="avondale 153 32 division mandarin persian korean">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/153.html">Avondale</a>
+    <span class="text-sm text-slate-600">· 153</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Persian, Korean</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="banbury-don mills 042 33 division mandarin cantonese persian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/042.html">Banbury-Don Mills</a>
+    <span class="text-sm text-slate-600">· 42</span>
+    <p class="mt-1 text-sm text-slate-700">33 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Persian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="bathurst manor 034 32 division russian tagalog/filipino italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/034.html">Bathurst Manor</a>
+    <span class="text-sm text-slate-600">· 34</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Russian, Tagalog/Filipino, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="bay-cloverhill 169 52 division mandarin korean cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/169.html">Bay-Cloverhill</a>
+    <span class="text-sm text-slate-600">· 169</span>
+    <p class="mt-1 text-sm text-slate-700">52 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Korean, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="bayview village 052 33 division mandarin persian cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/052.html">Bayview Village</a>
+    <span class="text-sm text-slate-600">· 52</span>
+    <p class="mt-1 text-sm text-slate-700">33 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Persian, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="bayview woods-steeles 049 33 division mandarin cantonese persian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/049.html">Bayview Woods-Steeles</a>
+    <span class="text-sm text-slate-600">· 49</span>
+    <p class="mt-1 text-sm text-slate-700">33 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Persian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="bedford park-nortown 039 32 division tagalog/filipino spanish mandarin">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/039.html">Bedford Park-Nortown</a>
+    <span class="text-sm text-slate-600">· 39</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Spanish, Mandarin</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="beechborough-greenbrook 112 12 division portuguese tagalog/filipino spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/112.html">Beechborough-Greenbrook</a>
+    <span class="text-sm text-slate-600">· 112</span>
+    <p class="mt-1 text-sm text-slate-700">12 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Tagalog/Filipino, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="bendale south 157 41 division tamil tagalog/filipino bengali">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/157.html">Bendale South</a>
+    <span class="text-sm text-slate-600">· 157</span>
+    <p class="mt-1 text-sm text-slate-700">41 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Tagalog/Filipino, Bengali</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="bendale-glen andrew 156 41 division mandarin cantonese tamil">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/156.html">Bendale-Glen Andrew</a>
+    <span class="text-sm text-slate-600">· 156</span>
+    <p class="mt-1 text-sm text-slate-700">41 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Tamil</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="birchcliffe-cliffside 122 41 division bengali cantonese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/122.html">Birchcliffe-Cliffside</a>
+    <span class="text-sm text-slate-600">· 122</span>
+    <p class="mt-1 text-sm text-slate-700">41 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Bengali, Cantonese, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="black creek 024 31 division vietnamese spanish assyrian neo-aramaic">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/024.html">Black Creek</a>
+    <span class="text-sm text-slate-600">· 24</span>
+    <p class="mt-1 text-sm text-slate-700">31 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Vietnamese, Spanish, Assyrian Neo-Aramaic</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="blake-jones 069 55 division cantonese spanish gujarati">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/069.html">Blake-Jones</a>
+    <span class="text-sm text-slate-600">· 69</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Spanish, Gujarati</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="briar hill-belgravia 108 13 division tagalog/filipino portuguese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/108.html">Briar Hill-Belgravia</a>
+    <span class="text-sm text-slate-600">· 108</span>
+    <p class="mt-1 text-sm text-slate-700">13 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Portuguese, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="bridle path-sunnybrook-york mills 041 32 division mandarin persian cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/041.html">Bridle Path-Sunnybrook-York Mills</a>
+    <span class="text-sm text-slate-600">· 41</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Persian, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="broadview north 057 55 division greek tagalog/filipino serbian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/057.html">Broadview North</a>
+    <span class="text-sm text-slate-600">· 57</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Greek, Tagalog/Filipino, Serbian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="brookhaven-amesbury 030 12 division portuguese spanish vietnamese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/030.html">Brookhaven-Amesbury</a>
+    <span class="text-sm text-slate-600">· 30</span>
+    <p class="mt-1 text-sm text-slate-700">12 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Spanish, Vietnamese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="cabbagetown-south st.james town 071 51 division spanish tagalog/filipino cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/071.html">Cabbagetown-South St.James Town</a>
+    <span class="text-sm text-slate-600">· 71</span>
+    <p class="mt-1 text-sm text-slate-700">51 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Tagalog/Filipino, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="caledonia-fairbank 109 13 division portuguese spanish italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/109.html">Caledonia-Fairbank</a>
+    <span class="text-sm text-slate-600">· 109</span>
+    <p class="mt-1 text-sm text-slate-700">13 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Spanish, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="casa loma 096 13 division spanish mandarin cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/096.html">Casa Loma</a>
+    <span class="text-sm text-slate-600">· 96</span>
+    <p class="mt-1 text-sm text-slate-700">13 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Mandarin, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="centennial scarborough 133 43 division tamil tagalog/filipino mandarin">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/133.html">Centennial Scarborough</a>
+    <span class="text-sm text-slate-600">· 133</span>
+    <p class="mt-1 text-sm text-slate-700">43 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Tagalog/Filipino, Mandarin</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="church-wellesley 167 51 division mandarin spanish korean">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/167.html">Church-Wellesley</a>
+    <span class="text-sm text-slate-600">· 167</span>
+    <p class="mt-1 text-sm text-slate-700">51 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Spanish, Korean</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="clairlea-birchmount 120 41 division bengali tagalog/filipino urdu">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/120.html">Clairlea-Birchmount</a>
+    <span class="text-sm text-slate-600">· 120</span>
+    <p class="mt-1 text-sm text-slate-700">41 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Bengali, Tagalog/Filipino, Urdu</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="clanton park 033 32 division tagalog/filipino italian spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/033.html">Clanton Park</a>
+    <span class="text-sm text-slate-600">· 33</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Italian, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="cliffcrest 123 41 division bengali tagalog/filipino tamil">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/123.html">Cliffcrest</a>
+    <span class="text-sm text-slate-600">· 123</span>
+    <p class="mt-1 text-sm text-slate-700">41 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Bengali, Tagalog/Filipino, Tamil</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="corso italia-davenport 092 13 division portuguese italian spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/092.html">Corso Italia-Davenport</a>
+    <span class="text-sm text-slate-600">· 92</span>
+    <p class="mt-1 text-sm text-slate-700">13 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Italian, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="danforth 066 55 division cantonese greek italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/066.html">Danforth</a>
+    <span class="text-sm text-slate-600">· 66</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Greek, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="danforth east york 059 55 division greek cantonese italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/059.html">Danforth East York</a>
+    <span class="text-sm text-slate-600">· 59</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Greek, Cantonese, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="don valley village 047 33 division mandarin cantonese persian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/047.html">Don Valley Village</a>
+    <span class="text-sm text-slate-600">· 47</span>
+    <p class="mt-1 text-sm text-slate-700">33 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Persian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="dorset park 126 41 division tamil tagalog/filipino cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/126.html">Dorset Park</a>
+    <span class="text-sm text-slate-600">· 126</span>
+    <p class="mt-1 text-sm text-slate-700">41 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Tagalog/Filipino, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="dovercourt village 172 14 division portuguese cantonese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/172.html">Dovercourt Village</a>
+    <span class="text-sm text-slate-600">· 172</span>
+    <p class="mt-1 text-sm text-slate-700">14 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Cantonese, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="downsview 155 31 division tagalog/filipino italian spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/155.html">Downsview</a>
+    <span class="text-sm text-slate-600">· 155</span>
+    <p class="mt-1 text-sm text-slate-700">31 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Italian, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="downtown yonge east 168 51 division mandarin cantonese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/168.html">Downtown Yonge East</a>
+    <span class="text-sm text-slate-600">· 168</span>
+    <p class="mt-1 text-sm text-slate-700">51 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="dufferin grove 083 11 division portuguese spanish cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/083.html">Dufferin Grove</a>
+    <span class="text-sm text-slate-600">· 83</span>
+    <p class="mt-1 text-sm text-slate-700">11 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Spanish, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="east end-danforth 062 55 division cantonese spanish urdu">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/062.html">East End-Danforth</a>
+    <span class="text-sm text-slate-600">· 62</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Spanish, Urdu</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="east l&#39;amoreaux 148 42 division mandarin cantonese tamil">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/148.html">East L&#39;Amoreaux</a>
+    <span class="text-sm text-slate-600">· 148</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Tamil</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="east willowdale 152 32 division mandarin cantonese persian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/152.html">East Willowdale</a>
+    <span class="text-sm text-slate-600">· 152</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Persian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="edenbridge-humber valley 009 22 division spanish italian ukrainian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/009.html">Edenbridge-Humber Valley</a>
+    <span class="text-sm text-slate-600">· 9</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Italian, Ukrainian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="eglinton east 138 43 division tamil tagalog/filipino bengali">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/138.html">Eglinton East</a>
+    <span class="text-sm text-slate-600">· 138</span>
+    <p class="mt-1 text-sm text-slate-700">43 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Tagalog/Filipino, Bengali</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="elms-old rexdale 005 23 division spanish somali italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/005.html">Elms-Old Rexdale</a>
+    <span class="text-sm text-slate-600">· 5</span>
+    <p class="mt-1 text-sm text-slate-700">23 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Somali, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="englemount-lawrence 032 32 division tagalog/filipino spanish russian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/032.html">Englemount-Lawrence</a>
+    <span class="text-sm text-slate-600">· 32</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Spanish, Russian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="eringate-centennial-west deane 011 22 division ukrainian serbian polish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/011.html">Eringate-Centennial-West Deane</a>
+    <span class="text-sm text-slate-600">· 11</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Ukrainian, Serbian, Polish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="etobicoke city centre 159 22 division korean spanish portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/159.html">Etobicoke City Centre</a>
+    <span class="text-sm text-slate-600">· 159</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Korean, Spanish, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="etobicoke west mall 013 22 division spanish serbian tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/013.html">Etobicoke West Mall</a>
+    <span class="text-sm text-slate-600">· 13</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Serbian, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="fenside-parkwoods 150 33 division tagalog/filipino arabic mandarin">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/150.html">Fenside-Parkwoods</a>
+    <span class="text-sm text-slate-600">· 150</span>
+    <p class="mt-1 text-sm text-slate-700">33 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Arabic, Mandarin</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="flemingdon park 044 55 division urdu tagalog/filipino gujarati">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/044.html">Flemingdon Park</a>
+    <span class="text-sm text-slate-600">· 44</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Urdu, Tagalog/Filipino, Gujarati</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="forest hill north 102 13 division tagalog/filipino spanish hebrew">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/102.html">Forest Hill North</a>
+    <span class="text-sm text-slate-600">· 102</span>
+    <p class="mt-1 text-sm text-slate-700">13 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Spanish, Hebrew</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="forest hill south 101 13 division mandarin spanish tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/101.html">Forest Hill South</a>
+    <span class="text-sm text-slate-600">· 101</span>
+    <p class="mt-1 text-sm text-slate-700">13 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Spanish, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="fort york-liberty village 163 14 division spanish mandarin cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/163.html">Fort York-Liberty Village</a>
+    <span class="text-sm text-slate-600">· 163</span>
+    <p class="mt-1 text-sm text-slate-700">14 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Mandarin, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="glenfield-jane heights 025 31 division vietnamese spanish italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/025.html">Glenfield-Jane Heights</a>
+    <span class="text-sm text-slate-600">· 25</span>
+    <p class="mt-1 text-sm text-slate-700">31 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Vietnamese, Spanish, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="golfdale-cedarbrae-woburn 141 43 division gujarati tamil tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/141.html">Golfdale-Cedarbrae-Woburn</a>
+    <span class="text-sm text-slate-600">· 141</span>
+    <p class="mt-1 text-sm text-slate-700">43 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Gujarati, Tamil, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="greenwood-coxwell 065 55 division cantonese urdu spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/065.html">Greenwood-Coxwell</a>
+    <span class="text-sm text-slate-600">· 65</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Urdu, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="guildwood 140 43 division bengali tagalog/filipino mandarin">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/140.html">Guildwood</a>
+    <span class="text-sm text-slate-600">· 140</span>
+    <p class="mt-1 text-sm text-slate-700">43 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Bengali, Tagalog/Filipino, Mandarin</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="harbourfront-cityplace 165 52 division mandarin hindi spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/165.html">Harbourfront-CityPlace</a>
+    <span class="text-sm text-slate-600">· 165</span>
+    <p class="mt-1 text-sm text-slate-700">52 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Hindi, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="henry farm 053 33 division mandarin cantonese tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/053.html">Henry Farm</a>
+    <span class="text-sm text-slate-600">· 53</span>
+    <p class="mt-1 text-sm text-slate-700">33 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="high park north 088 11 division spanish russian polish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/088.html">High Park North</a>
+    <span class="text-sm text-slate-600">· 88</span>
+    <p class="mt-1 text-sm text-slate-700">11 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Russian, Polish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="high park-swansea 087 11 division polish spanish russian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/087.html">High Park-Swansea</a>
+    <span class="text-sm text-slate-600">· 87</span>
+    <p class="mt-1 text-sm text-slate-700">11 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Polish, Spanish, Russian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="highland creek 134 43 division tamil tagalog/filipino mandarin">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/134.html">Highland Creek</a>
+    <span class="text-sm text-slate-600">· 134</span>
+    <p class="mt-1 text-sm text-slate-700">43 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Tagalog/Filipino, Mandarin</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="hillcrest village 048 33 division mandarin cantonese persian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/048.html">Hillcrest Village</a>
+    <span class="text-sm text-slate-600">· 48</span>
+    <p class="mt-1 text-sm text-slate-700">33 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Persian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="humber bay shores 161 22 division spanish russian polish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/161.html">Humber Bay Shores</a>
+    <span class="text-sm text-slate-600">· 161</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Russian, Polish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="humber heights-westmount 008 23 division italian portuguese ukrainian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/008.html">Humber Heights-Westmount</a>
+    <span class="text-sm text-slate-600">· 8</span>
+    <p class="mt-1 text-sm text-slate-700">23 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Italian, Portuguese, Ukrainian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="humber summit 021 31 division italian punjabi urdu">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/021.html">Humber Summit</a>
+    <span class="text-sm text-slate-600">· 21</span>
+    <p class="mt-1 text-sm text-slate-700">31 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Italian, Punjabi, Urdu</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="humbermede 022 31 division spanish tagalog/filipino urdu">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/022.html">Humbermede</a>
+    <span class="text-sm text-slate-600">· 22</span>
+    <p class="mt-1 text-sm text-slate-700">31 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Tagalog/Filipino, Urdu</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="humewood-cedarvale 106 13 division tagalog/filipino spanish portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/106.html">Humewood-Cedarvale</a>
+    <span class="text-sm text-slate-600">· 106</span>
+    <p class="mt-1 text-sm text-slate-700">13 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Spanish, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="ionview 125 41 division tagalog/filipino tamil telugu">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/125.html">Ionview</a>
+    <span class="text-sm text-slate-600">· 125</span>
+    <p class="mt-1 text-sm text-slate-700">41 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Tamil, Telugu</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="islington 158 22 division ukrainian serbian polish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/158.html">Islington</a>
+    <span class="text-sm text-slate-600">· 158</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Ukrainian, Serbian, Polish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="junction area 090 11 division portuguese spanish vietnamese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/090.html">Junction Area</a>
+    <span class="text-sm text-slate-600">· 90</span>
+    <p class="mt-1 text-sm text-slate-700">11 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Spanish, Vietnamese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="junction-wallace emerson 171 11 division portuguese spanish cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/171.html">Junction-Wallace Emerson</a>
+    <span class="text-sm text-slate-600">· 171</span>
+    <p class="mt-1 text-sm text-slate-700">11 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Spanish, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="keelesdale-eglinton west 110 12 division portuguese spanish italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/110.html">Keelesdale-Eglinton West</a>
+    <span class="text-sm text-slate-600">· 110</span>
+    <p class="mt-1 text-sm text-slate-700">12 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Spanish, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="kennedy park 124 41 division bengali tagalog/filipino tamil">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/124.html">Kennedy Park</a>
+    <span class="text-sm text-slate-600">· 124</span>
+    <p class="mt-1 text-sm text-slate-700">41 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Bengali, Tagalog/Filipino, Tamil</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="kensington-chinatown 078 14 division mandarin cantonese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/078.html">Kensington-Chinatown</a>
+    <span class="text-sm text-slate-600">· 78</span>
+    <p class="mt-1 text-sm text-slate-700">14 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="kingsview village-the westway 006 23 division somali italian spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/006.html">Kingsview Village-The Westway</a>
+    <span class="text-sm text-slate-600">· 6</span>
+    <p class="mt-1 text-sm text-slate-700">23 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Somali, Italian, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="kingsway south 015 22 division polish ukrainian italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/015.html">Kingsway South</a>
+    <span class="text-sm text-slate-600">· 15</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Polish, Ukrainian, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="l&#39;amoreaux west 147 42 division mandarin cantonese armenian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/147.html">L&#39;Amoreaux West</a>
+    <span class="text-sm text-slate-600">· 147</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Armenian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="lambton baby point 114 11 division ukrainian polish spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/114.html">Lambton Baby Point</a>
+    <span class="text-sm text-slate-600">· 114</span>
+    <p class="mt-1 text-sm text-slate-700">11 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Ukrainian, Polish, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="lansing-westgate 038 32 division mandarin persian tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/038.html">Lansing-Westgate</a>
+    <span class="text-sm text-slate-600">· 38</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Persian, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="lawrence park north 105 32 division mandarin cantonese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/105.html">Lawrence Park North</a>
+    <span class="text-sm text-slate-600">· 105</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="lawrence park south 103 53 division mandarin cantonese tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/103.html">Lawrence Park South</a>
+    <span class="text-sm text-slate-600">· 103</span>
+    <p class="mt-1 text-sm text-slate-700">53 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="leaside-bennington 056 53 division cantonese mandarin spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/056.html">Leaside-Bennington</a>
+    <span class="text-sm text-slate-600">· 56</span>
+    <p class="mt-1 text-sm text-slate-700">53 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Mandarin, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="little portugal 084 11 division portuguese cantonese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/084.html">Little Portugal</a>
+    <span class="text-sm text-slate-600">· 84</span>
+    <p class="mt-1 text-sm text-slate-700">11 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Cantonese, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="long branch 019 22 division polish spanish portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/019.html">Long Branch</a>
+    <span class="text-sm text-slate-600">· 19</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Polish, Spanish, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="malvern east 146 42 division tamil tagalog/filipino cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/146.html">Malvern East</a>
+    <span class="text-sm text-slate-600">· 146</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Tagalog/Filipino, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="malvern west 145 42 division tamil urdu tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/145.html">Malvern West</a>
+    <span class="text-sm text-slate-600">· 145</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Urdu, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="maple leaf 029 12 division italian spanish tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/029.html">Maple Leaf</a>
+    <span class="text-sm text-slate-600">· 29</span>
+    <p class="mt-1 text-sm text-slate-700">12 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Italian, Spanish, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="markland wood 012 22 division serbian ukrainian polish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/012.html">Markland Wood</a>
+    <span class="text-sm text-slate-600">· 12</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Serbian, Ukrainian, Polish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="milliken 130 42 division cantonese mandarin tamil">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/130.html">Milliken</a>
+    <span class="text-sm text-slate-600">· 130</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Mandarin, Tamil</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="mimico-queensway 160 22 division polish tibetan portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/160.html">Mimico-Queensway</a>
+    <span class="text-sm text-slate-600">· 160</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Polish, Tibetan, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="morningside 135 43 division tamil tagalog/filipino malayalam">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/135.html">Morningside</a>
+    <span class="text-sm text-slate-600">· 135</span>
+    <p class="mt-1 text-sm text-slate-700">43 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Tagalog/Filipino, Malayalam</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="morningside heights 144 42 division tamil tagalog/filipino gujarati">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/144.html">Morningside Heights</a>
+    <span class="text-sm text-slate-600">· 144</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Tagalog/Filipino, Gujarati</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="moss park 073 51 division mandarin cantonese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/073.html">Moss Park</a>
+    <span class="text-sm text-slate-600">· 73</span>
+    <p class="mt-1 text-sm text-slate-700">51 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="mount dennis 115 12 division spanish portuguese vietnamese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/115.html">Mount Dennis</a>
+    <span class="text-sm text-slate-600">· 115</span>
+    <p class="mt-1 text-sm text-slate-700">12 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Portuguese, Vietnamese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="mount olive-silverstone-jamestown 002 23 division gujarati punjabi assyrian neo-aramaic">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/002.html">Mount Olive-Silverstone-Jamestown</a>
+    <span class="text-sm text-slate-600">· 2</span>
+    <p class="mt-1 text-sm text-slate-700">23 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Gujarati, Punjabi, Assyrian Neo-Aramaic</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="mount pleasant east 099 53 division spanish portuguese cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/099.html">Mount Pleasant East</a>
+    <span class="text-sm text-slate-600">· 99</span>
+    <p class="mt-1 text-sm text-slate-700">53 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Portuguese, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="new toronto 018 22 division spanish polish portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/018.html">New Toronto</a>
+    <span class="text-sm text-slate-600">· 18</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Polish, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="newtonbrook east 050 32 division persian mandarin korean">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/050.html">Newtonbrook East</a>
+    <span class="text-sm text-slate-600">· 50</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Persian, Mandarin, Korean</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="newtonbrook west 036 32 division tagalog/filipino russian korean">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/036.html">Newtonbrook West</a>
+    <span class="text-sm text-slate-600">· 36</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Russian, Korean</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="north riverdale 068 55 division cantonese greek mandarin">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/068.html">North Riverdale</a>
+    <span class="text-sm text-slate-600">· 68</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Greek, Mandarin</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="north st.james town 074 51 division tagalog/filipino tamil spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/074.html">North St.James Town</a>
+    <span class="text-sm text-slate-600">· 74</span>
+    <p class="mt-1 text-sm text-slate-700">51 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Tamil, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="north toronto 173 53 division persian portuguese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/173.html">North Toronto</a>
+    <span class="text-sm text-slate-600">· 173</span>
+    <p class="mt-1 text-sm text-slate-700">53 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Persian, Portuguese, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="o&#39;connor-parkview 054 55 division greek tagalog/filipino spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/054.html">O&#39;Connor-Parkview</a>
+    <span class="text-sm text-slate-600">· 54</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Greek, Tagalog/Filipino, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="oakdale-beverley heights 154 31 division spanish italian tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/154.html">Oakdale-Beverley Heights</a>
+    <span class="text-sm text-slate-600">· 154</span>
+    <p class="mt-1 text-sm text-slate-700">31 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Italian, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="oakridge 121 41 division bengali cantonese urdu">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/121.html">Oakridge</a>
+    <span class="text-sm text-slate-600">· 121</span>
+    <p class="mt-1 text-sm text-slate-700">41 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Bengali, Cantonese, Urdu</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="oakwood village 107 13 division portuguese spanish italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/107.html">Oakwood Village</a>
+    <span class="text-sm text-slate-600">· 107</span>
+    <p class="mt-1 text-sm text-slate-700">13 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Spanish, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="old east york 058 55 division greek tagalog/filipino cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/058.html">Old East York</a>
+    <span class="text-sm text-slate-600">· 58</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Greek, Tagalog/Filipino, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="palmerston-little italy 080 14 division portuguese italian cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/080.html">Palmerston-Little Italy</a>
+    <span class="text-sm text-slate-600">· 80</span>
+    <p class="mt-1 text-sm text-slate-700">14 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Italian, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="parkwoods-o&#39;connor hills 149 33 division mandarin spanish arabic">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/149.html">Parkwoods-O&#39;Connor Hills</a>
+    <span class="text-sm text-slate-600">· 149</span>
+    <p class="mt-1 text-sm text-slate-700">33 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Spanish, Arabic</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="pelmo park-humberlea 023 12 division italian spanish portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/023.html">Pelmo Park-Humberlea</a>
+    <span class="text-sm text-slate-600">· 23</span>
+    <p class="mt-1 text-sm text-slate-700">12 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Italian, Spanish, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="playter estates-danforth 067 55 division greek spanish italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/067.html">Playter Estates-Danforth</a>
+    <span class="text-sm text-slate-600">· 67</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Greek, Spanish, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="pleasant view 046 33 division mandarin cantonese greek">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/046.html">Pleasant View</a>
+    <span class="text-sm text-slate-600">· 46</span>
+    <p class="mt-1 text-sm text-slate-700">33 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Greek</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="princess-rosethorn 010 22 division italian ukrainian portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/010.html">Princess-Rosethorn</a>
+    <span class="text-sm text-slate-600">· 10</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Italian, Ukrainian, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="regent park 072 51 division bengali tamil mandarin">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/072.html">Regent Park</a>
+    <span class="text-sm text-slate-600">· 72</span>
+    <p class="mt-1 text-sm text-slate-700">51 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Bengali, Tamil, Mandarin</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="rexdale-kipling 004 23 division spanish italian tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/004.html">Rexdale-Kipling</a>
+    <span class="text-sm text-slate-600">· 4</span>
+    <p class="mt-1 text-sm text-slate-700">23 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Italian, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="rockcliffe-smythe 111 12 division portuguese spanish vietnamese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/111.html">Rockcliffe-Smythe</a>
+    <span class="text-sm text-slate-600">· 111</span>
+    <p class="mt-1 text-sm text-slate-700">12 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Spanish, Vietnamese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="roncesvalles 086 11 division polish portuguese tibetan">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/086.html">Roncesvalles</a>
+    <span class="text-sm text-slate-600">· 86</span>
+    <p class="mt-1 text-sm text-slate-700">11 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Polish, Portuguese, Tibetan</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="rosedale-moore park 098 53 division mandarin spanish german">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/098.html">Rosedale-Moore Park</a>
+    <span class="text-sm text-slate-600">· 98</span>
+    <p class="mt-1 text-sm text-slate-700">53 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Spanish, German</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="runnymede-bloor west village 089 11 division ukrainian portuguese polish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/089.html">Runnymede-Bloor West Village</a>
+    <span class="text-sm text-slate-600">· 89</span>
+    <p class="mt-1 text-sm text-slate-700">11 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Ukrainian, Portuguese, Polish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="rustic 028 12 division italian spanish somali">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/028.html">Rustic</a>
+    <span class="text-sm text-slate-600">· 28</span>
+    <p class="mt-1 text-sm text-slate-700">12 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Italian, Spanish, Somali</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="scarborough village 139 43 division tamil bengali urdu">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/139.html">Scarborough Village</a>
+    <span class="text-sm text-slate-600">· 139</span>
+    <p class="mt-1 text-sm text-slate-700">43 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Bengali, Urdu</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="south eglinton-davisville 174 53 division spanish persian portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/174.html">South Eglinton-Davisville</a>
+    <span class="text-sm text-slate-600">· 174</span>
+    <p class="mt-1 text-sm text-slate-700">53 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Persian, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="south parkdale 085 14 division tibetan tagalog/filipino portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/085.html">South Parkdale</a>
+    <span class="text-sm text-slate-600">· 85</span>
+    <p class="mt-1 text-sm text-slate-700">14 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tibetan, Tagalog/Filipino, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="south riverdale 070 55 division cantonese mandarin vietnamese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/070.html">South Riverdale</a>
+    <span class="text-sm text-slate-600">· 70</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Mandarin, Vietnamese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="st lawrence-east bayfront-the islands 166 51 division mandarin spanish cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/166.html">St Lawrence-East Bayfront-The Islands</a>
+    <span class="text-sm text-slate-600">· 166</span>
+    <p class="mt-1 text-sm text-slate-700">51 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Spanish, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="st.andrew-windfields 040 32 division mandarin persian cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/040.html">St.Andrew-Windfields</a>
+    <span class="text-sm text-slate-600">· 40</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Persian, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="steeles 116 42 division cantonese mandarin arabic">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/116.html">Steeles</a>
+    <span class="text-sm text-slate-600">· 116</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Mandarin, Arabic</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="stonegate-queensway 016 22 division polish ukrainian russian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/016.html">Stonegate-Queensway</a>
+    <span class="text-sm text-slate-600">· 16</span>
+    <p class="mt-1 text-sm text-slate-700">22 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Polish, Ukrainian, Russian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="tam o&#39;shanter-sullivan 118 42 division mandarin cantonese tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/118.html">Tam O&#39;Shanter-Sullivan</a>
+    <span class="text-sm text-slate-600">· 118</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="taylor-massey 061 55 division bengali urdu tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/061.html">Taylor-Massey</a>
+    <span class="text-sm text-slate-600">· 61</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Bengali, Urdu, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="the beaches 063 55 division spanish german italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/063.html">The Beaches</a>
+    <span class="text-sm text-slate-600">· 63</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, German, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="thistletown-beaumond heights 003 23 division spanish punjabi italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/003.html">Thistletown-Beaumond Heights</a>
+    <span class="text-sm text-slate-600">· 3</span>
+    <p class="mt-1 text-sm text-slate-700">23 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Punjabi, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="thorncliffe park 055 53 division urdu pashto arabic">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/055.html">Thorncliffe Park</a>
+    <span class="text-sm text-slate-600">· 55</span>
+    <p class="mt-1 text-sm text-slate-700">53 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Urdu, Pashto, Arabic</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="trinity-bellwoods 081 14 division portuguese cantonese mandarin">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/081.html">Trinity-Bellwoods</a>
+    <span class="text-sm text-slate-600">· 81</span>
+    <p class="mt-1 text-sm text-slate-700">14 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Cantonese, Mandarin</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="university 079 14 division mandarin cantonese portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/079.html">University</a>
+    <span class="text-sm text-slate-600">· 79</span>
+    <p class="mt-1 text-sm text-slate-700">14 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="victoria village 043 33 division arabic greek tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/043.html">Victoria Village</a>
+    <span class="text-sm text-slate-600">· 43</span>
+    <p class="mt-1 text-sm text-slate-700">33 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Arabic, Greek, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="wellington place 164 14 division mandarin cantonese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/164.html">Wellington Place</a>
+    <span class="text-sm text-slate-600">· 164</span>
+    <p class="mt-1 text-sm text-slate-700">14 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="west hill 136 43 division tagalog/filipino bengali tamil">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/136.html">West Hill</a>
+    <span class="text-sm text-slate-600">· 136</span>
+    <p class="mt-1 text-sm text-slate-700">43 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Bengali, Tamil</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="west humber-clairville 001 23 division punjabi gujarati tagalog/filipino">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/001.html">West Humber-Clairville</a>
+    <span class="text-sm text-slate-600">· 1</span>
+    <p class="mt-1 text-sm text-slate-700">23 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Punjabi, Gujarati, Tagalog/Filipino</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="west queen west 162 14 division spanish cantonese portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/162.html">West Queen West</a>
+    <span class="text-sm text-slate-600">· 162</span>
+    <p class="mt-1 text-sm text-slate-700">14 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Cantonese, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="west rouge 143 42 division tamil tagalog/filipino urdu">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/143.html">West Rouge</a>
+    <span class="text-sm text-slate-600">· 143</span>
+    <p class="mt-1 text-sm text-slate-700">42 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tamil, Tagalog/Filipino, Urdu</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="westminster-branson 035 32 division russian tagalog/filipino spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/035.html">Westminster-Branson</a>
+    <span class="text-sm text-slate-600">· 35</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Russian, Tagalog/Filipino, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="weston 113 12 division spanish somali portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/113.html">Weston</a>
+    <span class="text-sm text-slate-600">· 113</span>
+    <p class="mt-1 text-sm text-slate-700">12 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Somali, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="weston-pelham park 091 11 division portuguese spanish vietnamese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/091.html">Weston-Pelham Park</a>
+    <span class="text-sm text-slate-600">· 91</span>
+    <p class="mt-1 text-sm text-slate-700">11 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Spanish, Vietnamese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="wexford/maryvale 119 41 division tagalog/filipino arabic greek">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/119.html">Wexford/Maryvale</a>
+    <span class="text-sm text-slate-600">· 119</span>
+    <p class="mt-1 text-sm text-slate-700">41 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Arabic, Greek</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="willowdale west 037 32 division mandarin persian korean">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/037.html">Willowdale West</a>
+    <span class="text-sm text-slate-600">· 37</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Persian, Korean</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="willowridge-martingrove-richview 007 23 division italian spanish portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/007.html">Willowridge-Martingrove-Richview</a>
+    <span class="text-sm text-slate-600">· 7</span>
+    <p class="mt-1 text-sm text-slate-700">23 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Italian, Spanish, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="woburn north 142 43 division gujarati tamil cantonese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/142.html">Woburn North</a>
+    <span class="text-sm text-slate-600">· 142</span>
+    <p class="mt-1 text-sm text-slate-700">43 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Gujarati, Tamil, Cantonese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="woodbine corridor 064 55 division cantonese spanish mandarin">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/064.html">Woodbine Corridor</a>
+    <span class="text-sm text-slate-600">· 64</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Spanish, Mandarin</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="woodbine-lumsden 060 55 division cantonese greek spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/060.html">Woodbine-Lumsden</a>
+    <span class="text-sm text-slate-600">· 60</span>
+    <p class="mt-1 text-sm text-slate-700">55 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Cantonese, Greek, Spanish</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="wychwood 094 13 division portuguese spanish italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/094.html">Wychwood</a>
+    <span class="text-sm text-slate-600">· 94</span>
+    <p class="mt-1 text-sm text-slate-700">13 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Portuguese, Spanish, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="yonge-bay corridor 170 52 division mandarin cantonese arabic">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/170.html">Yonge-Bay Corridor</a>
+    <span class="text-sm text-slate-600">· 170</span>
+    <p class="mt-1 text-sm text-slate-700">52 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Cantonese, Arabic</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="yonge-doris 151 32 division mandarin persian korean">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/151.html">Yonge-Doris</a>
+    <span class="text-sm text-slate-600">· 151</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Mandarin, Persian, Korean</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="yonge-eglinton 100 53 division spanish cantonese portuguese">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/100.html">Yonge-Eglinton</a>
+    <span class="text-sm text-slate-600">· 100</span>
+    <p class="mt-1 text-sm text-slate-700">53 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Cantonese, Portuguese</p>
+  </li>
+  
+  <li class="card py-4" data-nco="0" data-search="yonge-st.clair 097 53 division spanish persian russian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/097.html">Yonge-St.Clair</a>
+    <span class="text-sm text-slate-600">· 97</span>
+    <p class="mt-1 text-sm text-slate-700">53 Division</p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Spanish, Persian, Russian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="york university heights 027 31 division tagalog/filipino spanish italian">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/027.html">York University Heights</a>
+    <span class="text-sm text-slate-600">· 27</span>
+    <p class="mt-1 text-sm text-slate-700">31 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Tagalog/Filipino, Spanish, Italian</p>
+  </li>
+  
+  <li class="card py-4" data-nco="1" data-search="yorkdale-glen park 031 32 division italian portuguese spanish">
+    <a class="font-bold text-brand-700 underline-offset-2 hover:underline" href="../neighbourhoods/031.html">Yorkdale-Glen Park</a>
+    <span class="text-sm text-slate-600">· 31</span>
+    <p class="mt-1 text-sm text-slate-700">32 Division · <span class="font-semibold text-emerald-800">Has NCOs</span></p>
+    <p class="mt-1 text-sm text-slate-600">Languages: Italian, Portuguese, Spanish</p>
+  </li>
+  
+</ul>
+<p id="hood-none" class="mt-4 hidden text-slate-700">No neighbourhood matches that filter.</p>
+
+  </main>
+  
+  <footer class="no-print mt-8 border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-6 text-xs text-slate-600 flex flex-wrap gap-x-6 gap-y-2">
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-4 gap-y-1">
+        <a class="underline" href="../how-we-count.html">How we count</a>
+        <a class="underline" href="../how-we-count.html#data">Data sources</a>
+        <a class="underline" href="../data-health.html">Data health</a>
+        <a class="underline" href="../privacy-ai.html">Privacy and AI</a>
+        
+        <a class="underline" href="../accessibility.html">Accessibility</a>
+        <span>Code: MIT licence</span>
+      </nav>
+      
+      <p class="w-full">Prototype built on Toronto Police Service and City of Toronto open data.
+        Contains information licensed under the <a class="underline" href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>
+        and the <a class="underline" href="https://www.toronto.ca/city-government/data-research-maps/open-data/open-data-licence/">Open Government Licence – Toronto</a>. The data is provided as is, without warranty.
+        Not affiliated with or endorsed by the Toronto Police Service or the City of Toronto.</p>
+    </div>
+  </footer>
+  
+  <script>
+(function () {
+  const el = document.getElementById('all-map');
+  if (!el || !window.L) return;
+  const known = new Map([...document.querySelectorAll('#hood-grid li a')].map(a => [a.getAttribute('href').split('/').pop().replace('.html', ''), a.getAttribute('href')]));
+  fetch(el.dataset.src).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(fc => {
+    const map = L.map(el, {scrollWheelZoom: false, zoomSnap: 0.25});
+    if (el.dataset.tiles === 'yes') L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, referrerPolicy: 'strict-origin-when-cross-origin',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+    const layer = L.geoJSON(fc, {
+      style: f => ({color: '#0c2242', weight: 1, fillColor: '#1f4e8c', fillOpacity: known.has(f.properties.id) ? 0.06 : 0, opacity: known.has(f.properties.id) ? 0.9 : 0.3}),
+      onEachFeature: (f, lyr) => {
+        lyr.bindTooltip(f.properties.name, {sticky: true});
+        const href = known.get(f.properties.id);
+        if (href) lyr.on('click', () => { location.href = href; });
+        lyr.on('mouseover', () => lyr.setStyle({weight: 3})); lyr.on('mouseout', () => lyr.setStyle({weight: 1}));
+      }
+    }).addTo(map);
+    map.fitBounds(layer.getBounds(), {padding: [4, 4]});
+  }).catch(() => { el.closest('figure').hidden = true; });
+})();
+</script><script>
+(function () {
+  const q = document.getElementById('hood-filter'), items = [...document.querySelectorAll('#hood-grid li')];
+  const ncoOnly = document.getElementById('nco-only');
+  const count = document.getElementById('hood-count'), none = document.getElementById('hood-none');
+  const total = count.textContent;
+  function apply() {
+    const t = q.value.trim().toLowerCase(), nco = ncoOnly.checked;
+    let n = 0;
+    items.forEach(li => { const ok = (!t || li.dataset.search.includes(t)) && (!nco || li.dataset.nco === '1'); li.hidden = !ok; n += ok; });
+    count.textContent = (t || nco) ? n + ' of ' + items.length + ' neighbourhoods' : total;
+    none.classList.toggle('hidden', n > 0);
+  }
+  q.addEventListener('input', apply);
+  ncoOnly.addEventListener('change', apply);
+})();
+</script>
+</body>
+</html>
